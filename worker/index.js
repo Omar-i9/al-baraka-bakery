@@ -290,7 +290,10 @@ async function serveAdminConsole(request, env, url) {
   const relative = url.pathname === ADMIN_PATH.slice(0, -1) ? '' : url.pathname.slice(ADMIN_PATH.length);
   const allowed = new Set(['', 'index.html', 'admin.js', 'admin.css']);
   if (!allowed.has(relative)) return new Response('Not found.', { status: 404 });
-  const path = `${ADMIN_PATH}${relative || 'index.html'}`;
+  // Static Assets auto-trailing-slash canonicalizes folder index HTML. Fetch the
+  // directory URL itself so the asset binding serves index.html without redirecting
+  // back to this Worker route (which would create a redirect loop).
+  const path = !relative || relative === 'index.html' ? ADMIN_PATH : `${ADMIN_PATH}${relative}`;
   const response = await env.ASSETS.fetch(new Request(new URL(path, url.origin), request));
   if (!response.ok) return noStore(response);
   const secured = noStore(response);
