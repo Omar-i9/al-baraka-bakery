@@ -121,6 +121,7 @@ class MemoryKV {
 const control = new BakeryControlPlane({ storage: { kv: new MemoryKV() } }, {});
 const controlStub = { fetch: request => control.fetch(request) };
 const mediaObjects = new Map();
+const adminAssetRequests = [];
 const ownerEnv = {
   ADMIN_PIN: '5274',
   CATALOG_CONTROL: { getByName: () => controlStub },
@@ -139,9 +140,11 @@ const ownerEnv = {
   ASSETS: {
     async fetch(req) {
       const pathname = new URL(req.url).pathname;
+      if (pathname.startsWith('/albaraka/mang/admin/tool')) adminAssetRequests.push(pathname);
+      if (pathname === '/albaraka/mang/admin/tool/index.html') return Response.redirect('https://bakery.example/albaraka/mang/admin/tool/', 308);
       if (pathname.endsWith('/admin.js')) return new Response('/* admin js asset */', { headers: { 'Content-Type': 'text/javascript' } });
       if (pathname.endsWith('/admin.css')) return new Response('/* admin css asset */', { headers: { 'Content-Type': 'text/css' } });
-      if (pathname.startsWith('/albaraka/mang/admin/tool/')) return new Response('<!doctype html><meta name="robots" content="noindex"><h1>Owner console</h1>', { headers: { 'Content-Type': 'text/html' } });
+      if (pathname === '/albaraka/mang/admin/tool/') return new Response('<!doctype html><meta name="robots" content="noindex"><h1>Owner console</h1>', { headers: { 'Content-Type': 'text/html' } });
       if (pathname === '/index.html') return new Response('<!doctype html><html><head><title>Al Baraka</title></head><body>public site</body></html>', { headers: { 'Content-Type': 'text/html' } });
       return new Response(`asset:${pathname}`);
     }
@@ -206,6 +209,7 @@ assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
 response = await worker.fetch(ownerRequest('/albaraka/mang/admin/tool'), ownerEnv);
 assert.equal(response.status, 200, 'owner console loads without a trailing slash');
 assert.equal(response.headers.get('Location'), null, 'owner console never redirects between slash variants');
+assert.deepEqual(adminAssetRequests, ['/albaraka/mang/admin/tool/', '/albaraka/mang/admin/tool/'], 'the admin shell is fetched by its canonical directory URL, never index.html');
 
 response = await worker.fetch(ownerRequest('/products/tortilla/'), ownerEnv);
 assert.equal(response.status, 200, 'shareable product routes fall back to the public site shell');
