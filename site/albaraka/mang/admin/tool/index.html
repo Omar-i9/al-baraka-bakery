@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#21180f" />
+  <title>إدارة منتجات البركة</title>
+  <link rel="icon" type="image/webp" href="/images/brand/al-baraka-logo.webp" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/albaraka/mang/admin/tool/admin.css" />
+  <script type="module" src="/albaraka/mang/admin/tool/admin.js"></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="/" aria-label="العودة إلى موقع البركة">
+        <img src="/images/brand/al-baraka-logo.webp" alt="" />
+        <span><strong>البركة</strong><small>PRODUCT CONTROL</small></span>
+      </a>
+      <span class="admin-private-label"><i></i> لوحة خاصة</span>
+    </header>
+
+    <section class="login-panel" id="login-panel" aria-labelledby="login-title">
+      <p class="admin-kicker">AL BARAKA · OWNER ACCESS</p>
+      <h1 id="login-title">إدارة منتجات البركة</h1>
+      <p class="admin-lead">أدخل رمز الوصول لفتح أدوات إدارة المنتجات والصور والأسعار.</p>
+      <form id="login-form" autocomplete="on">
+        <label for="admin-pin">رمز الدخول</label>
+        <input id="admin-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="one-time-code" required aria-describedby="login-error" placeholder="••••" />
+        <button class="admin-button admin-button-primary" type="submit" id="login-submit">دخول لوحة الإدارة</button>
+        <p class="admin-message" id="login-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="admin-footnote">الوصول محدود بجَلستين إداريتين متزامنتين. لا تشارك رمز الدخول أو رابط هذه الصفحة.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden aria-labelledby="dashboard-title">
+      <div class="dashboard-heading">
+        <div>
+          <p class="admin-kicker">OWNER WORKSPACE</p>
+          <h1 id="dashboard-title">منتجات البركة</h1>
+          <p class="admin-lead">التعديلات التي تحفظها تظهر على واجهة الموقع بعد تحديث بيانات الكتالوج.</p>
+        </div>
+        <div class="dashboard-actions">
+          <span class="session-count" id="session-count">جلسة نشطة</span>
+          <button type="button" class="admin-button admin-button-quiet" id="refresh-catalog">تحديث</button>
+          <button type="button" class="admin-button admin-button-quiet" id="logout-button">تسجيل الخروج</button>
+        </div>
+      </div>
+      <div class="admin-notice" role="status">تعديل المنتجات فقط: الاسم، الوصف، الصور، السعر، الوحدة، التصنيف والمعلومات المعروضة.</div>
+
+      <div class="workspace-grid">
+        <aside class="product-list-panel" aria-label="قائمة المنتجات">
+          <div class="panel-heading"><div><span>الكتالوج</span><small id="product-count">—</small></div><button type="button" class="admin-button admin-button-primary admin-add-button" id="new-product">+ صنف جديد</button></div>
+          <div class="admin-product-list" id="product-list" aria-live="polite"></div>
+        </aside>
+
+        <section class="editor-panel" aria-labelledby="editor-title">
+          <div class="panel-heading editor-heading"><div><span id="editor-title">بيانات الصنف</span><small id="editor-subtitle">اختر منتجاً من القائمة أو أضف صنفاً جديداً.</small></div><button type="button" class="admin-button admin-button-danger" id="delete-product" hidden>حذف الصنف</button></div>
+          <form id="product-form" hidden>
+            <div class="form-grid">
+              <label class="field"><span>معرّف الصنف (بالإنجليزية)</span><input id="product-id" name="id" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="64" required /></label>
+              <label class="field"><span>التصنيف</span><select id="product-category" name="category" required></select></label>
+              <label class="field"><span>الاسم بالعربية</span><input id="product-name-ar" name="nameAr" maxlength="100" required /></label>
+              <label class="field"><span>الاسم بالإنجليزية</span><input id="product-name-en" name="nameEn" maxlength="100" required /></label>
+              <label class="field field-wide"><span>الوصف بالعربية</span><textarea id="product-description-ar" name="descriptionAr" rows="3" maxlength="600"></textarea></label>
+              <label class="field field-wide"><span>الوصف بالإنجليزية</span><textarea id="product-description-en" name="descriptionEn" rows="3" maxlength="600"></textarea></label>
+              <label class="field"><span>السعر (₪)</span><input id="product-price" name="price" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required /></label>
+              <label class="field"><span>الوحدة / المقدار بالعربية</span><input id="product-unit-ar" name="unitAr" maxlength="50" required /></label>
+              <label class="field"><span>الوحدة / المقدار بالإنجليزية</span><input id="product-unit-en" name="unitEn" maxlength="50" required /></label>
+              <label class="field"><span>الوزن أو الحجم بالعربية (اختياري)</span><input id="product-weight-ar" name="weightAr" maxlength="100" /></label>
+              <label class="field"><span>الوزن أو الحجم بالإنجليزية (اختياري)</span><input id="product-weight-en" name="weightEn" maxlength="100" /></label>
+              <label class="field"><span>المكونات بالعربية (اختياري)</span><input id="product-ingredients-ar" name="ingredientsAr" maxlength="300" /></label>
+              <label class="field"><span>المكونات بالإنجليزية (اختياري)</span><input id="product-ingredients-en" name="ingredientsEn" maxlength="300" /></label>
+              <label class="field"><span>مسببات الحساسية بالعربية (اختياري)</span><input id="product-allergens-ar" name="allergensAr" maxlength="300" /></label>
+              <label class="field"><span>مسببات الحساسية بالإنجليزية (اختياري)</span><input id="product-allergens-en" name="allergensEn" maxlength="300" /></label>
+              <label class="featured-check"><input id="product-featured" type="checkbox" /> <span>إظهار الصنف ضمن الاختيارات المميزة</span></label>
+            </div>
+
+            <div class="image-editor">
+              <div><strong>صور الصنف</strong><p>ارفع صور JPEG أو PNG أو WebP أو AVIF. الحد الأقصى 8MB للصورة الواحدة، وحتى 9 صور للصنف.</p></div>
+              <label class="upload-control"><input id="product-images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple /><span>اختيار الصور</span></label>
+              <div class="image-preview-grid" id="image-preview-grid"></div>
+              <label class="remove-gallery-check"><input id="remove-existing-images" type="checkbox" /> استبدال الصور الحالية بصور توضيحية محلية عند الحفظ</label>
+            </div>
+
+            <div class="editor-footer">
+              <p class="admin-message" id="save-message" role="status" aria-live="polite"></p>
+              <button type="submit" class="admin-button admin-button-primary" id="save-product">حفظ ونشر التعديلات</button>
+            </div>
+          </form>
+          <div class="editor-empty" id="editor-empty"><span>✳</span><strong>اختر صنفاً للبدء</strong><p>يمكنك تعديل بياناته أو إضافة صنف جديد من القائمة.</p></div>
+        </section>
+      </div>
+    </section>
+    <footer class="admin-footer">AL BARAKA · PRIVATE PRODUCT MANAGEMENT</footer>
+  </main>
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
