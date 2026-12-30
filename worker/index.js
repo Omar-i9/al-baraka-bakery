@@ -287,7 +287,7 @@ async function serveProductPage(request, env, url, id) {
 
 async function serveAdminConsole(request, env, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
-  const relative = url.pathname.slice(ADMIN_PATH.length);
+  const relative = url.pathname === ADMIN_PATH.slice(0, -1) ? '' : url.pathname.slice(ADMIN_PATH.length);
   const allowed = new Set(['', 'index.html', 'admin.js', 'admin.css']);
   if (!allowed.has(relative)) return new Response('Not found.', { status: 404 });
   const path = `${ADMIN_PATH}${relative || 'index.html'}`;
@@ -440,8 +440,8 @@ export default {
       catch (error) { console.error('Sitemap generation failed', error); return new Response('Sitemap temporarily unavailable.', { status: 503 }); }
     }
 
-    if (pathname === ADMIN_PATH.slice(0, -1)) return Response.redirect(`${url.origin}${ADMIN_PATH}`, 308);
-    if (pathname.startsWith(ADMIN_PATH)) return serveAdminConsole(request, env, url);
+    // Serve both route forms directly. Avoid redirect-based canonicalization for this private console.
+    if (pathname === ADMIN_PATH.slice(0, -1) || pathname.startsWith(ADMIN_PATH)) return serveAdminConsole(request, env, url);
 
     const productRoute = pathname.match(/^\/products\/([a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)\/?$/);
     if (productRoute) {
