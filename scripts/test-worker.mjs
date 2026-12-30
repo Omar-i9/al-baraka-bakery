@@ -204,7 +204,8 @@ response = await worker.fetch(ownerRequest('/albaraka/mang/admin/tool/'), ownerE
 assert.equal(response.status, 200, 'hidden owner console is served at its dedicated path');
 assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
 response = await worker.fetch(ownerRequest('/albaraka/mang/admin/tool'), ownerEnv);
-assert.equal(response.status, 308, 'owner console canonical path redirects to its trailing-slash route');
+assert.equal(response.status, 200, 'owner console loads without a trailing slash');
+assert.equal(response.headers.get('Location'), null, 'owner console never redirects between slash variants');
 
 response = await worker.fetch(ownerRequest('/products/tortilla/'), ownerEnv);
 assert.equal(response.status, 200, 'shareable product routes fall back to the public site shell');
