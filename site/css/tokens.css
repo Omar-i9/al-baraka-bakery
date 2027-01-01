@@ -1,0 +1,24 @@
+/* Al Baraka design system — one source of truth for color, rhythm and motion. */
+:root {
+  color-scheme: light;
+  --ink: #21180f;
+  --baraka-ink-strong: #21180f;
+  --brown: #4a2d17;
+  --brown-2: #704923;
+  --gold: #d8a83e;
+  --gold-deep: #80571d;
+  --cream: #f7f1e7;
+  --paper: #fffdf8;
+  --line: #e6dac8;
+  --muted: #655744;
+  --shadow: 0 20px 54px rgba(43, 29, 14, .10);
+  --shadow-soft: 0 9px 25px rgba(43, 29, 14, .065);
+  --glass-shadow: 0 16px 38px rgba(38, 25, 12, .09);
+  --baraka-glass-shadow: 0 16px 38px rgba(54, 36, 13, .09);
+  --container: 1240px;
+  --header-height: 72px;
+  --section-space: clamp(76px, 8vw, 112px);
+  --pixel-frame: 6px;
+  --pixel-gap: 4px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
